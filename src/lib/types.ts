@@ -1,4 +1,4 @@
-export const categories = ['Food', 'Transportation', 'Bills', 'Shopping', 'Entertainment', 'Other'] as const;
+export const categories = ['อาหาร', 'การเดินทาง', 'บิล', 'ชอปปิง', 'บันเทิง', 'อื่น ๆ'] as const;
 
 export type Category = (typeof categories)[number];
 

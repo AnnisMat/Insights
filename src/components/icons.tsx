@@ -10,12 +10,12 @@ import {
 import { type Category } from "@/lib/types";
 
 export const categoryIcons: Record<Category, LucideIcon> = {
-  Food: Utensils,
-  Transportation: Car,
-  Bills: FileText,
-  Shopping: ShoppingCart,
-  Entertainment: Ticket,
-  Other: MoreHorizontal,
+  'อาหาร': Utensils,
+  'การเดินทาง': Car,
+  'บิล': FileText,
+  'ชอปปิง': ShoppingCart,
+  'บันเทิง': Ticket,
+  'อื่น ๆ': MoreHorizontal,
 };
 
 export const CategoryIcon = ({

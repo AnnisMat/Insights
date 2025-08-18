@@ -49,9 +49,9 @@ export function SpendingSummary({ expenses }: SpendingSummaryProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Spending Summary</CardTitle>
+        <CardTitle>สรุปการใช้จ่าย</CardTitle>
         <CardDescription>
-          Your spending distribution for the selected period.
+          การกระจายการใช้จ่ายของคุณสำหรับช่วงเวลาที่เลือก
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -67,7 +67,7 @@ export function SpendingSummary({ expenses }: SpendingSummaryProps) {
                       const percent = ((data.value / totalSpending) * 100).toFixed(1);
                       return (
                         <div className="rounded-lg border bg-background p-2.5 text-sm shadow-sm">
-                          <p className="font-medium">{`${data.name}: $${data.value.toFixed(2)} (${percent}%)`}</p>
+                          <p className="font-medium">{`${data.name}: ฿${data.value.toFixed(2)} (${percent}%)`}</p>
                         </div>
                       );
                     }
@@ -127,16 +127,16 @@ export function SpendingSummary({ expenses }: SpendingSummaryProps) {
                             <div className="w-2.5 h-2.5 rounded-full" style={{backgroundColor: COLORS[index % COLORS.length]}}></div>
                             <span>{entry.name}</span>
                         </div>
-                        <span className="font-mono font-medium">${entry.value.toFixed(2)}</span>
+                        <span className="font-mono font-medium">฿{entry.value.toFixed(2)}</span>
                     </div>
                 ))}
             </div>
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center h-[300px] text-center text-muted-foreground">
-            <CategoryIcon category="Other" className="size-12 mb-4" />
-            <p>No spending data available for this period.</p>
-            <p>Add an expense to get started.</p>
+            <CategoryIcon category="อื่น ๆ" className="size-12 mb-4" />
+            <p>ไม่มีข้อมูลการใช้จ่ายสำหรับช่วงเวลานี้</p>
+            <p>เพิ่มค่าใช้จ่ายเพื่อเริ่มต้น</p>
           </div>
         )}
       </CardContent>

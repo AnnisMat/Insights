@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { format } from "date-fns";
+import { th } from "date-fns/locale";
 import { CalendarIcon, Loader2, Wand2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -41,10 +42,10 @@ interface ExpenseFormProps {
 }
 
 const formSchema = z.object({
-  description: z.string().min(2, "Description is too short."),
+  description: z.string().min(2, "คำอธิบายสั้นเกินไป"),
   amount: z.coerce
-    .number({ invalid_type_error: "Amount must be a number." })
-    .positive("Amount must be positive."),
+    .number({ invalid_type_error: "จำนวนเงินต้องเป็นตัวเลข" })
+    .positive("จำนวนเงินต้องเป็นบวก"),
   date: z.date(),
   category: z.enum(categories),
 });
@@ -75,7 +76,7 @@ export function ExpenseForm({ onAddExpense }: ExpenseFormProps) {
       if (result.error) {
         toast({
           variant: "destructive",
-          title: "Suggestion Error",
+          title: "ข้อผิดพลาดเกี่ยวกับคำแนะนำ",
           description: result.error,
         });
         setSuggestion(null);
@@ -103,7 +104,7 @@ export function ExpenseForm({ onAddExpense }: ExpenseFormProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Add New Expense</CardTitle>
+        <CardTitle>เพิ่มค่าใช้จ่ายใหม่</CardTitle>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -113,9 +114,9 @@ export function ExpenseForm({ onAddExpense }: ExpenseFormProps) {
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description</FormLabel>
+                  <FormLabel>คำอธิบาย</FormLabel>
                   <FormControl>
-                    <Input placeholder="e.g., Coffee with a friend" {...field} />
+                    <Input placeholder="เช่น กาแฟกับเพื่อน" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -126,7 +127,7 @@ export function ExpenseForm({ onAddExpense }: ExpenseFormProps) {
               name="amount"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Amount</FormLabel>
+                  <FormLabel>จำนวนเงิน</FormLabel>
                   <FormControl>
                     <Input type="number" placeholder="0.00" {...field} />
                   </FormControl>
@@ -139,14 +140,14 @@ export function ExpenseForm({ onAddExpense }: ExpenseFormProps) {
               name="category"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Category</FormLabel>
+                  <FormLabel>หมวดหมู่</FormLabel>
                   <Select
                     onValueChange={field.onChange}
                     value={field.value}
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select a category" />
+                        <SelectValue placeholder="เลือกหมวดหมู่" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -165,17 +166,17 @@ export function ExpenseForm({ onAddExpense }: ExpenseFormProps) {
             {isPending && (
               <div className="flex items-center text-sm text-muted-foreground">
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Getting AI suggestion...
+                กำลังรับคำแนะนำจาก AI...
               </div>
             )}
 
             {suggestion && !isPending && (
               <div className="bg-accent/30 border border-accent rounded-lg p-3 text-sm">
                 <div className="flex items-center justify-between">
-                    <p className="font-medium">AI Suggestion: <span className="text-primary">{suggestion}</span></p>
+                    <p className="font-medium">คำแนะนำจาก AI: <span className="text-primary">{suggestion}</span></p>
                     <div className="flex gap-2">
-                        <Button type="button" size="sm" variant="ghost" className="h-7" onClick={() => form.setValue('category', suggestion)}>Accept</Button>
-                        <Button type="button" size="sm" variant="ghost" className="h-7" onClick={() => setSuggestion(null)}>Reject</Button>
+                        <Button type="button" size="sm" variant="ghost" className="h-7" onClick={() => form.setValue('category', suggestion)}>ยอมรับ</Button>
+                        <Button type="button" size="sm" variant="ghost" className="h-7" onClick={() => setSuggestion(null)}>ปฏิเสธ</Button>
                     </div>
                 </div>
               </div>
@@ -186,7 +187,7 @@ export function ExpenseForm({ onAddExpense }: ExpenseFormProps) {
               name="date"
               render={({ field }) => (
                 <FormItem className="flex flex-col">
-                  <FormLabel>Date</FormLabel>
+                  <FormLabel>วันที่</FormLabel>
                   <Popover>
                     <PopoverTrigger asChild>
                       <FormControl>
@@ -198,9 +199,9 @@ export function ExpenseForm({ onAddExpense }: ExpenseFormProps) {
                           )}
                         >
                           {field.value ? (
-                            format(field.value, "PPP")
+                            format(field.value, "PPP", { locale: th })
                           ) : (
-                            <span>Pick a date</span>
+                            <span>เลือกวันที่</span>
                           )}
                           <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                         </Button>
@@ -212,6 +213,7 @@ export function ExpenseForm({ onAddExpense }: ExpenseFormProps) {
                         selected={field.value}
                         onSelect={field.onChange}
                         initialFocus
+                        locale={th}
                       />
                     </PopoverContent>
                   </Popover>
@@ -220,7 +222,7 @@ export function ExpenseForm({ onAddExpense }: ExpenseFormProps) {
               )}
             />
             <Button type="submit" className="w-full">
-              Add Expense
+              เพิ่มค่าใช้จ่าย
             </Button>
           </form>
         </Form>

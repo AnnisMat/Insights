@@ -41,6 +41,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
+import { th } from "date-fns/locale";
 
 interface ExpenseListProps {
   expenses: Expense[];
@@ -92,8 +93,8 @@ export function ExpenseList({
       <CardHeader>
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex-1">
-                 <CardTitle>Expense Log</CardTitle>
-                 <CardDescription>View and manage your recorded expenses.</CardDescription>
+                 <CardTitle>บันทึกค่าใช้จ่าย</CardTitle>
+                 <CardDescription>ดูและจัดการค่าใช้จ่ายที่บันทึกไว้ของคุณ</CardDescription>
             </div>
             <div className="flex flex-col sm:flex-row items-center gap-2">
                 <DateRangePicker date={dateRange} onDateChange={setDateRange} />
@@ -102,11 +103,11 @@ export function ExpenseList({
                 onValueChange={(value) => setSortOrder(value as SortOrder)}
                 >
                 <SelectTrigger className="w-[180px]">
-                    <SelectValue placeholder="Sort by" />
+                    <SelectValue placeholder="จัดเรียงตาม" />
                 </SelectTrigger>
                 <SelectContent>
-                    <SelectItem value="newest">Newest first</SelectItem>
-                    <SelectItem value="oldest">Oldest first</SelectItem>
+                    <SelectItem value="newest">ใหม่สุดก่อน</SelectItem>
+                    <SelectItem value="oldest">เก่าสุดก่อน</SelectItem>
                 </SelectContent>
                 </Select>
             </div>
@@ -117,10 +118,10 @@ export function ExpenseList({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="w-[100px]">Category</TableHead>
-                <TableHead>Description</TableHead>
-                <TableHead className="text-right">Amount</TableHead>
-                <TableHead className="text-right">Date</TableHead>
+                <TableHead className="w-[100px]">หมวดหมู่</TableHead>
+                <TableHead>คำอธิบาย</TableHead>
+                <TableHead className="text-right">จำนวนเงิน</TableHead>
+                <TableHead className="text-right">วันที่</TableHead>
                 <TableHead className="w-[50px]"></TableHead>
               </TableRow>
             </TableHeader>
@@ -141,10 +142,10 @@ export function ExpenseList({
                     </TableCell>
                     <TableCell>{expense.description}</TableCell>
                     <TableCell className="text-right font-mono">
-                      ${expense.amount.toFixed(2)}
+                      ฿{expense.amount.toFixed(2)}
                     </TableCell>
                     <TableCell className="text-right">
-                      {new Date(expense.date).toLocaleDateString()}
+                      {new Date(expense.date).toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' })}
                     </TableCell>
                      <TableCell className="text-right">
                        <AlertDialog>
@@ -155,14 +156,14 @@ export function ExpenseList({
                           </AlertDialogTrigger>
                           <AlertDialogContent>
                             <AlertDialogHeader>
-                              <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                              <AlertDialogTitle>คุณแน่ใจหรือไม่</AlertDialogTitle>
                               <AlertDialogDescription>
-                                This action cannot be undone. This will permanently delete this expense record.
+                                การกระทำนี้ไม่สามารถยกเลิกได้ นี่จะเป็นการลบบันทึกค่าใช้จ่ายนี้อย่างถาวร
                               </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
-                              <AlertDialogCancel>Cancel</AlertDialogCancel>
-                              <AlertDialogAction onClick={() => onDeleteExpense(expense.id)}>Delete</AlertDialogAction>
+                              <AlertDialogCancel>ยกเลิก</AlertDialogCancel>
+                              <AlertDialogAction onClick={() => onDeleteExpense(expense.id)}>ลบ</AlertDialogAction>
                             </AlertDialogFooter>
                           </AlertDialogContent>
                         </AlertDialog>
@@ -172,7 +173,7 @@ export function ExpenseList({
               ) : (
                 <TableRow>
                   <TableCell colSpan={5} className="text-center h-24">
-                    No expenses found for the selected period.
+                    ไม่พบค่าใช้จ่ายสำหรับช่วงเวลาที่เลือก
                   </TableCell>
                 </TableRow>
               )}

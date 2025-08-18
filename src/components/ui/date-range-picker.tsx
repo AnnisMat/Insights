@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { format } from "date-fns"
+import { th } from "date-fns/locale";
 import { Calendar as CalendarIcon } from "lucide-react"
 import { DateRange } from "react-day-picker"
 
@@ -40,14 +41,14 @@ export function DateRangePicker({
             {date?.from ? (
               date.to ? (
                 <>
-                  {format(date.from, "LLL dd, y")} -{" "}
-                  {format(date.to, "LLL dd, y")}
+                  {format(date.from, "d MMM, y", { locale: th })} -{" "}
+                  {format(date.to, "d MMM, y", { locale: th })}
                 </>
               ) : (
-                format(date.from, "LLL dd, y")
+                format(date.from, "d MMM, y", { locale: th })
               )
             ) : (
-              <span>Pick a date range</span>
+              <span>เลือกช่วงวันที่</span>
             )}
           </Button>
         </PopoverTrigger>
@@ -59,6 +60,7 @@ export function DateRangePicker({
             selected={date}
             onSelect={onDateChange}
             numberOfMonths={2}
+            locale={th}
           />
         </PopoverContent>
       </Popover>

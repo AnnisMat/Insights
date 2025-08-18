@@ -38,7 +38,7 @@ export function Dashboard() {
         <div className="container mx-auto flex items-center gap-3">
           <Wallet className="size-8 text-primary" />
           <h1 className="text-3xl font-bold font-headline text-foreground">
-            Expense Insights
+            ข้อมูลเชิงลึกเกี่ยวกับค่าใช้จ่าย
           </h1>
         </div>
       </header>

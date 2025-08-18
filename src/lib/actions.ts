@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { categories, Category } from '@/lib/types';
 
 const inputSchema = z.object({
-  description: z.string().min(3, 'Description must be at least 3 characters.'),
+  description: z.string().min(3, 'คำอธิบายต้องมีอย่างน้อย 3 ตัวอักษร'),
 });
 
 export async function getCategorySuggestion(formData: FormData) {
@@ -13,7 +13,7 @@ export async function getCategorySuggestion(formData: FormData) {
 
   const parsed = inputSchema.safeParse({ description });
   if (!parsed.success) {
-    return { error: 'Invalid input. Description must be longer.' };
+    return { error: 'ข้อมูลไม่ถูกต้อง คำอธิบายต้องยาวกว่านี้' };
   }
 
   try {
@@ -28,6 +28,6 @@ export async function getCategorySuggestion(formData: FormData) {
 
   } catch (e) {
     console.error(e);
-    return { error: 'AI suggestion failed. Please select a category manually.' };
+    return { error: 'คำแนะนำจาก AI ล้มเหลว กรุณาเลือกหมวดหมู่ด้วยตนเอง' };
   }
 }
